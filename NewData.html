@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Data Alumni Premium</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+margin:0;
+min-height:100vh;
+background:
+radial-gradient(circle,#3a2500,#050505);
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+
+}
+
+
+.bg span{
+
+position:absolute;
+width:200px;
+height:200px;
+background:#ffd700;
+filter:blur(100px);
+opacity:.2;
+animation:move 6s infinite alternate;
+
+}
+
+
+@keyframes move{
+
+from{transform:translate(-100px,-100px)}
+to{transform:translate(100px,100px)}
+
+}
+
+
+
+.card{
+
+width:90%;
+max-width:500px;
+padding:35px;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(20px);
+
+border-radius:25px;
+
+box-shadow:
+0 0 40px #d4af37;
+
+border:1px solid #d4af37;
+
+animation:show 1s;
+
+}
+
+
+
+@keyframes show{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+
+h1{
+
+text-align:center;
+color:#ffd700;
+text-shadow:0 0 20px gold;
+
+}
+
+
+input,textarea{
+
+width:100%;
+margin:12px 0;
+padding:15px;
+
+border:none;
+outline:none;
+
+border-radius:15px;
+
+background:#111;
+color:white;
+
+border:1px solid #d4af37;
+
+}
+
+
+
+button{
+
+width:100%;
+padding:15px;
+
+border:none;
+border-radius:20px;
+
+background:
+linear-gradient(45deg,#ffd700,#ff8c00);
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+
+button:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 0 25px gold;
+
+}
+
+
+#hasil{
+
+text-align:center;
+color:#ffd700;
+margin-top:15px;
+
+}
+
+</style>
+
+
+</head>
+
+<body>
+
+
+<div class="bg">
+<span></span>
+</div>
+
+
+
+<div class="card">
+
+
+<h1>Isi Data Anda</h1>
+
+
+<form id="form">
+
+
+<input 
+id="nama"
+placeholder="Nama Lengkap"
+required>
+
+
+<textarea
+id="alamat"
+placeholder="Alamat Lengkap"
+required></textarea>
+
+
+<input
+id="hp"
+placeholder="Nomor HP"
+required>
+
+
+<input
+id="tahun"
+placeholder="Tahun Alumni"
+type="number"
+required>
+
+
+<button>
+SIMPAN DATA
+</button>
+
+
+</form>
+
+
+<div id="hasil"></div>
+
+
+</div>
+
+
+
+
+<script>
+
+
+const url =
+"https://script.google.com/macros/s/AKfycby0QUmUyJxRw1A-hNkw2aYQ8SUEX3Ux2oyAa2moxE0xTM6ie8O_s1SwD8Nh7xqq4vqN/exec";
+
+
+
+document
+.getElementById("form")
+.addEventListener("submit",e=>{
+
+
+e.preventDefault();
+
+
+
+let data={
+
+nama:
+nama.value,
+
+alamat:
+alamat.value,
+
+hp:
+hp.value,
+
+tahun:
+tahun.value
+
+};
+
+
+
+fetch(url,{
+
+method:"POST",
+
+body:
+JSON.stringify(data)
+
+})
+
+.then(res=>res.json())
+
+.then(()=>{
+
+
+hasil.innerHTML=
+"✅ Data berhasil disimpan";
+
+
+form.reset();
+
+
+})
+
+.catch(()=>{
+
+hasil.innerHTML=
+"❌ Gagal menyimpan";
+
+});
+
+
+});
+
+
+
+</script>
+
+
+</body>
+</html>
